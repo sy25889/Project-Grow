@@ -321,7 +321,7 @@ function toast(ti,ln,lose){const e=$('toast');e.innerHTML=`<b class="${lose?'los
 function dunEnd(w){const d=dun;let t,l;
  if(w){const r=dgGrant(d.k,d.t),g=dgs();if(g.n[d.k]>=3&&G.tk>0)G.tk--;g.n[d.k]++;g.best[d.k]=Math.max(g.best[d.k],d.t+1);cnt('d');cnt('d_'+d.k);t=DG.find(x=>x.k==d.k).n+' 클리어!';l=r.txt+(G.dt<5?' · 이제 소탕할 수 있어요!':'');if(G.dt<5)G.dt=5}
  else{t='던전 실패';l='원래 스테이지로 돌아가요';if(G.dt==4)G.dt=3}
- dun=null;G.carry=null;sv();gui();setTimeout(()=>{toast(t,l,!w);setTimeout(()=>{if(scr=='battle'&&over)reset()},1500)},600)}
+ dun=null;G.carry=preDun;preDun=null;sv();gui();setTimeout(()=>{toast(t,l,!w);setTimeout(()=>{if(scr=='battle'&&over)reset()},1500)},600)}
 
 /* ---------------- quest chain (목표 미션) ---------------- */
 function cnt(k,n=1){const q=dqs();if(typeof q[k]=='number')q[k]+=n;G.stat[k]=(G.stat[k]||0)+n}
@@ -357,7 +357,7 @@ const QS=[
  {t:'clr',n:10,r:{d:400,tk:1},msg:'🔓 조각 던전 해금!'},
  {t:'cnt',k:'d_s',n:1,r:{tk:1,d:150}},
  {t:'fn',f:btSum,n:1,x:'캐릭터 돌파 1회',r:{d:200}},
- {t:'cnt',k:'d',n:5,r:{tk:2}},
+ {t:'cnt',k:'d',n:2,r:{tk:2}},
  {t:'fn',f:teamLv,n:50,x:'팀 레벨 합계 50 달성',r:{g:40000}},
  {t:'cnt',k:'s',n:20,r:{d:300}},
  {t:'cp',n:8000,r:{g:50000}},
@@ -370,7 +370,7 @@ const QS=[
  {t:'fn',f:btSum,n:4,x:'캐릭터 돌파 합계 4회',r:{d:400}},
  {t:'clr',n:15,r:{d:600,tk:3}}];
 const sumCost=(k,n)=>k=='s'?Math.floor(n/10)*1350+(n%10)*150:Math.floor(n/10)*900+(n%10)*100;
-const INF=[r=>({t:'cnt',k:'k',n:200+100*r,r:{g:15000*(r+2)}}),r=>({t:'cnt',k:'d_'+'ges'[r%3],n:1+(r>>1),r:{tk:2}}),r=>({t:'cnt',k:'u',n:20+10*r,r:{d:100+30*r}}),r=>({t:'cnt',k:'s',n:10+10*r,r:{d:150+30*r,g:10000}}),r=>({t:'cnt',k:'c',n:5+2*r,r:{g:20000*(r+2),es:10}}),r=>({t:'cnt',k:'se',n:10+10*r,r:{d:150+30*r}}),r=>({t:'cnt',k:'ds',n:3+2*r,r:{es:20+10*r}})];
+const INF=[r=>({t:'cnt',k:'k',n:50+30*r,r:{g:15000*(r+2)}}),r=>({t:'cnt',k:'d_'+'ges'[r%3],n:1+(r>>1),r:{tk:2}}),r=>({t:'cnt',k:'u',n:20+10*r,r:{d:100+30*r}}),r=>({t:'cnt',k:'s',n:10+10*r,r:{d:150+30*r,g:10000}}),r=>({t:'cnt',k:'c',n:5+2*r,r:{g:20000*(r+2),es:10}}),r=>({t:'cnt',k:'se',n:10+10*r,r:{d:150+30*r}}),r=>({t:'cnt',k:'ds',n:3+2*r,r:{es:20+10*r}})];
 const qBase=i=>i<QS.length?QS[i]:INF[(i-QS.length)%INF.length](Math.floor((i-QS.length)/INF.length));
 const qGet=i=>{const m=qBase(i),n=qBase(i+1),f=n.t=='cnt'&&(n.k=='s'||n.k=='se')&&!n.free?sumCost(n.k,n.n):0;return f?Object.assign({},m,{r:Object.assign({},m.r,{d:(m.r.d||0)+f}),fund:f}):m};
 const QTX={d_g:'골드 던전 클리어',d_e:'장비 던전 클리어',d_s:'조각 던전 클리어',se:'장비 소환',k:'몬스터 처치',u:'강화·레벨업',s:'소환',d:'던전 클리어',ds:'장비 분해',c:'스테이지 클리어'};
@@ -409,7 +409,7 @@ function prep(){BGI=[IMG.bg,tint(IMG.bg,-140,1.1,.9,1),tint(IMG.bg,-45,1.25,.95,
  CHS.forEach(c=>{if(P[c.spr])return;const s=document.createElement('canvas');s.width=s.height=130;s.getContext('2d').drawImage(IMG[c.spr],M+30,M+5,130,130,0,0,130,130);P[c.spr]=s.toDataURL('image/png');const f=document.createElement('canvas');f.width=CW;f.height=CH;f.getContext('2d').drawImage(IMG[c.spr],M,M,CW,CH,0,0,CW,CH);FB[c.spr]=f.toDataURL('image/png')})}
 /* ---------------- state ---------------- */
 let bulkOpen=0,bulkN={0:99,1:99,2:0,3:0,4:0},dsN=1,dsAsk=0,eqMsg='';
-let dun=null,dgTab='g',dgRole='tank',dgMsg='',mtab='q';
+let preDun=null,dun=null,dgTab='g',dgRole='tank',dgMsg='',mtab='q';
 const TLIM=s=>s%5==0?240:150;let U=[],FX=[],PT=[],LT=[],wave=0,wt=0,speed=1,over=0,T=0,gap=0,stg=1,run={g:0,d:0,s:0},scr='battle',sel='leon',selE='kyle',pick=null,tab='c',dirty=0;
 let taunt=null,tauntT=0,prot={o:null,tg:null,t:0},hs=0,shake=0,tNow=0;
 const alive=s=>U.filter(u=>u.side==s&&!u.dead);
@@ -589,7 +589,7 @@ function vSummon(){const c=tab=='c',rs=c?GN.map((n,i)=>[`<span class="gr g${i}">
  ${c?`<div class="pity"><div><span>S 이상 확정까지</span><b>${PS-G.pt.s}회</b><i style="width:${G.pt.s/PS*100}%"></i></div><div><span>SS 확정까지</span><b>${PSS-G.pt.ss}회</b><i style="width:${G.pt.ss/PSS*100}%"></i></div></div>`:''}<p class="note">${c?'10회 소환 시 A등급 이상 1명 확정 · 중복 시 조각 20개 (돌파 1회분)':'10회 소환 시 희귀 이상 1개 확정'}</p>
  <div class="pbtn">${c&&G.fr?'<button class="btn" data-a="pf">첫 소환 무료 5회<small>FREE</small></button>':''}${!c&&G.fe?'<button class="btn" data-a="pfe">첫 장비 무료 5회<small>FREE</small></button>':''}<button class="btn" data-a="p1" ${G.dia<c1||G.tut==2||G.tut==6?'disabled':''}>1회 소환<small><span class="gem"></span> ${c1}</small></button><button class="btn" data-a="p10" ${G.dia<c10||G.tut==2||G.tut==6?'disabled':''}>10회 소환<small><span class="gem"></span> ${c10.toLocaleString()}</small></button></div></div></div></div>`}
 function act1(a,d){const c=CB(sel),id=c.id;
- if(a=='lv'||a=='lv10'){const l=lvOf(id),m=Math.min(100,l+(a=='lv'?1:10));let cc=0;for(let i=l;i<m;i++)cc+=lvCost(i);if(m>l&&G.gold>=cc){G.gold-=cc;G.lv[id]=m;cnt('u')}}
+ if(a=='lv'||a=='lv10'){const l=lvOf(id),m=Math.min(100,l+(a=='lv'?1:10));let cc=0;for(let i=l;i<m;i++)cc+=lvCost(i);if(m>l&&G.gold>=cc){G.gold-=cc;G.lv[id]=m;cnt('u',m-l)}}
  else if(a=='bt'){if(btOf(id)<5&&(G.sh[id]||0)>=20){G.sh[id]-=20;G.bt[id]=btOf(id)+1;cnt('u')}}
  else if(a=='pt'){const i=G.party.indexOf(id);if(i>=0){if(G.party.length>1){G.party.splice(i,1);dirty=1}}else{const rl=CB(id).role,j=G.party.findIndex(p=>CB(p)&&CB(p).role==rl);if(j>=0){G.party[j]=id;dirty=1}else if(G.party.length<4){G.party.push(id);dirty=1}}if(G.tut==4&&G.party.includes(id))G.tut=5}
  else if(a=='en'){const it=item(pick);if(it&&it.en<EMAX){const sh=it.en>=10?LB[it.en-10]:0;if(G.gold>=enCost(it)&&G.es>=sh){G.gold-=enCost(it);G.es-=sh;it.en++;cnt('u')}}}
@@ -605,7 +605,7 @@ function act1(a,d){const c=CB(sel),id=c.id;
  else if(a=='ac'){if(G.att.last!=today()){const n=attDone(),r=AT[n];const t=grantR(r);G.att.n=n+1;G.att.last=today();dgMsg='';if(G.tut==11)G.tut=12;sv();gui()}}
  else if(a=='mc'){const m=MS.find(x=>x.k==d),q=dqs();if(m&&q[m.k]>=m.t&&!q.cl[m.k]){grantR(m.r);q.cl[m.k]=1}}
  else if(a=='mall'){const q=dqs();if(MS.every(m=>q.cl[m.k])&&!q.cl.all){grantR(MALL);q.cl.all=1}}
- else if(a=='dgs'||a=='dgc'){const [k,t]=d.split(':'),ti=+t;if(dgGo(k,ti)){if(a=='dgs'){const r=dgGrant(k,ti),g=dgs();if(g.n[k]>=3&&G.tk>0)G.tk--;g.n[k]++;cnt('d');cnt('d_'+k);dgMsg=DG.find(x=>x.k==k).n+' 소탕 완료 · '+r.txt;if(r.res){sv();gui();reveal(r.res)}}else{if(G.dt==3)G.dt=4;dun={k,t:ti,eq:DEQ[ti]};G.carry=null;scr='battle';reset()}}}
+ else if(a=='dgs'||a=='dgc'){const [k,t]=d.split(':'),ti=+t;if(dgGo(k,ti)){if(a=='dgs'){const r=dgGrant(k,ti),g=dgs();if(g.n[k]>=3&&G.tk>0)G.tk--;g.n[k]++;cnt('d');cnt('d_'+k);dgMsg=DG.find(x=>x.k==k).n+' 소탕 완료 · '+r.txt;if(r.res){sv();gui();reveal(r.res)}}else{if(G.dt==3)G.dt=4;preDun=(!over&&U.length)?(()=>{const o={};U.filter(u=>u.side=='h').forEach(u=>o[u.id]=u.dead?0:u.hp/u.mx);return o})():(G.carry||null);dun={k,t:ti,eq:DEQ[ti]};G.carry=null;scr='battle';reset()}}}
  else if(a=='eqp'){eqOpen=eqOpen?0:1}
  else if(a=='eqt'){const it=item(pick);if(it&&d&&G.party.includes(d)){for(const k in G.eq)if(G.eq[k][it.s]==it.id)delete G.eq[k][it.s];(G.eq[d]=G.eq[d]||{})[it.s]=it.id;eqOpen=0;if(G.tut==8)G.tut=10}}
  else if(a=='un'){const it=item(pick);if(it){for(const k in G.eq)if(G.eq[k][it.s]==it.id)delete G.eq[k][it.s];eqOpen=0}}
@@ -792,7 +792,7 @@ function setUi(){document.querySelectorAll('.srow').forEach(r=>r.classList.toggl
 let idleRw=null;function calcIdle(){const m=Math.min(480,Math.floor((Date.now()-(G.last||Date.now()))/60000));const c=G.clr||0;if(m>=1&&c>0)idleRw={m,g:m*Math.round(40*Math.pow(1.17,c-1)),d:Math.floor(m/20)}}
 function showIdle(){if(!idleRw)return;const r=idleRw;idleRw=null;$('ot').textContent='방치 보상';$('ot').className='';$('os').textContent=`자리를 비운 ${r.m>=60?Math.floor(r.m/60)+'시간 ':''}${r.m%60}분 동안 모았어요`+(r.m>=480?' (최대 8시간)':'');$('orw').innerHTML=`<div><span class="coin"></span>+${r.g.toLocaleString()}</div>`+(r.d?`<div><span class="gem"></span>+${r.d}</div>`:'');const rb=$('orb');rb.innerHTML='';const b=document.createElement('button');b.className='btn';b.textContent='받기';b.onclick=()=>{G.gold+=r.g;G.dia+=r.d;sv();gui();$('ov').style.display='none'};rb.append(b);$('ov').style.display='grid'}
 function toTitle(){clearInterval(clT);scr='title';$('f').classList.add('tt');$('st').style.display='none';$('ov').style.display='none';$('gc').style.display='none';const hs=!!(G.max>1||G.inv.length||Object.keys(G.lv).length||Object.keys(G.own).length>1);$('tsl').textContent=hs?'이어하기':'게임 시작';$('tinfo').textContent=hs?`최고 기록 ${SL(Math.min(NS,G.max))} · 보유 캐릭터 ${Object.keys(G.own).length}명`:'첫 소환 무료 5회가 기다리고 있어요';show()}
-function exitDun(){dun=null;G.carry=null;if(G.dt==4)G.dt=3;reset()}
+function exitDun(){dun=null;G.carry=preDun;preDun=null;if(G.dt==4)G.dt=3;reset()}
 function initTitle(){$('qb').onclick=()=>{if(qReady())qClaim();else{mtab='q';go('mission')}};
  $('exb').onclick=exitDun;$('nxb').onclick=()=>{stg=Math.min(NS,G.max);G.hold=0;G.carry=null;reset()};
  $('ti1').src=FB.tank||'';$('ti2').src=FB.support||'';$('ti3').src=FB.assassin||'';
