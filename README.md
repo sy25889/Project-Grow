@@ -10,7 +10,23 @@
 
 설치 없이 브라우저에서 바로 실행됩니다. (PC·모바일 가로 화면 권장)
 
-<img src="docs/09_Character/images/tank_paladin_sheet.png" width="420" alt="Project Grow 셀리온 전투 스프라이트" />
+<img src="docs/images/play_boss.gif" width="640" alt="Project Grow 보스전 플레이 화면: 방어 게이지를 깎아 그로기를 만드는 장면" />
+
+보스의 방어 게이지를 깎아 그로기 상태로 만드는 1-5 보스전 장면이다.
+
+## 🖼 플레이 화면
+
+| 전투 (챕터 2) | 보스 그로기 |
+|---|---|
+| ![일반 전투 화면](docs/images/screen_battle.jpg) | ![보스 그로기 화면](docs/images/screen_boss_break.jpg) |
+
+| 캐릭터 성장 | 소환 (확률·천장 공개) |
+|---|---|
+| ![캐릭터 화면](docs/images/screen_character.jpg) | ![소환 화면](docs/images/screen_summon.jpg) |
+
+| 일일 던전 | 목표 미션 |
+|---|---|
+| ![던전 화면](docs/images/screen_dungeon.jpg) | ![미션 화면](docs/images/screen_mission.jpg) |
 
 ## 📌 프로젝트 개요
 
@@ -39,6 +55,8 @@
 Chapter 1 세계수 하층의 2D 전투 배경 콘셉트이며, 현재 플레이 데모의 배경으로 사용한다.
 
 ## ✨ 핵심 기획
+
+각 결정의 이유와 참고 게임 비교는 [설계 의도](docs/12_Design_Intent/Design_Intent.md), 실제 수치는 [밸런스 시트](docs/13_Balance/Balance_Sheet.md)에 정리했다.
 
 ### 1. 실패해도 멈추지 않는 성장 루프
 
@@ -146,6 +164,7 @@ Chapter 1 세계수 하층의 2D 전투 배경 콘셉트이며, 현재 플레이
 |---|---|
 | `demo/` | 브라우저에서 바로 실행되는 플레이 데모 |
 | `docs/` | 기획 문서 (01 개요 ~ 14 플레이 데모·버그 수정 기록) |
+| `docs/13_Balance/sheets/` | 밸런스 수치 원본 표 (CSV) |
 | `docs/archive/` | 초기 기획 문서와 예전 웹 프로토타입 보관 |
 
 ## 📚 기획 문서
@@ -161,7 +180,9 @@ Chapter 1 세계수 하층의 2D 전투 배경 콘셉트이며, 현재 플레이
 - [캐릭터](docs/09_Character/Character.md)
 - [몬스터](docs/10_Monster/Monster.md)
 - [스테이지](docs/11_Stage/Stage.md)
+- [설계 의도 (참고 게임 비교, 결정 이유)](docs/12_Design_Intent/Design_Intent.md)
 - [밸런스](docs/13_Balance/Balance.md)
+- [밸런스 시트 (스테이지·몬스터·캐릭터 수치 표)](docs/13_Balance/Balance_Sheet.md)
 - [플레이 데모](docs/14_Demo_Update/Demo_Update.md)
 - [버그 수정 기록](docs/14_Demo_Update/Bug_Fix_Log.md)
 - [초기 기획 문서 보관](docs/archive/initial_planning/)
